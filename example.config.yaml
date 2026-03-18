@@ -1,0 +1,43 @@
+# db_snapshot configuration
+# --------------------------
+
+output_dir: ./snapshots
+
+# How many rows to buffer when streaming (for hashing)
+chunk_size: 10000
+
+# Tables dumped in parallel per database
+parallel_tables: 4
+
+databases:
+  - name: myapp_mysql
+    db_type: mysql
+    host: localhost
+    port: 3306
+    user: root
+    password: root
+    database: database
+    tables: # null = dump ALL tables
+      - customer
+      - product
+      - sales
+    dump_args: []      # extra flags passed to mysqldump
+
+  - name: analytics_pg
+    db_type: postgresql
+    host: localhost
+    port: 5432
+    user: username
+    password: password
+    database: database
+    schema: schema
+    tables:            # explicit table list
+      - table1
+    dump_args: []
+
+polaris:
+  catalog_uri: https://polaris/catalog
+  warehouse: polaris_catalog
+  namespace: name_space
+  token: client_secret:client_id
+  mock: False          # set to true to run without a real Polaris server

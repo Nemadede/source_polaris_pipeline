@@ -1,0 +1,17 @@
+# ─── Core ─────────────────────────────────────────────────────────────────────
+pyyaml>=6.0                  # config.yaml parsing
+
+# ─── Database drivers (row counting & table listing) ──────────────────────────
+PyMySQL>=1.1.1               # MySQL / MariaDB
+psycopg2-binary>=2.9.9       # PostgreSQL (binary wheel, no libpq build needed)
+
+# ─── Polaris / Iceberg (real mode) ────────────────────────────────────────────
+pyiceberg[pyarrow]>=0.7.0    # Apache Iceberg REST catalog client
+pyarrow>=15.0.0              # columnar format used by PyIceberg
+
+# ─── Stdlib modules used (no install needed, listed for reference) ────────────
+# hashlib, gzip, sqlite3, json, subprocess, re, concurrent.futures
+
+# ─── Dev / testing ────────────────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-mock>=3.12.0
